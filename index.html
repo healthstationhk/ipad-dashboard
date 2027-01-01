@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="家居資訊站">
+  <meta name="format-detection" content="telephone=no">
+  <title>紅磡家居資訊站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="dashboard">
+    <!-- Left Column: Clock + Weather -->
+    <div class="col-left">
+      <!-- Clock & Date Card -->
+      <div class="card clock-card">
+        <div class="clock-top-row">
+          <span id="greeting-text" class="greeting-badge">你好</span>
+          <span id="location-tag" class="location-tag">香港・紅磡</span>
+        </div>
+        <div class="clock-time-wrap">
+          <span id="clock-hm" class="clock-hm">--:--</span><span id="clock-sec" class="clock-sec">:--</span>
+        </div>
+        <div id="clock-date" class="clock-date">載入日期中...</div>
+      </div>
+
+      <!-- Weather & Warnings Card -->
+      <div class="card weather-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title">紅磡區天氣</span>
+            <span id="weather-station" class="card-subtitle">香港天文台</span>
+          </div>
+          <span id="weather-updated" class="meta-time">更新中...</span>
+        </div>
+
+        <div class="weather-hero">
+          <div id="weather-icon" class="weather-icon-box"></div>
+          <div class="weather-temp-block">
+            <div class="weather-temp-row">
+              <span id="weather-temp" class="weather-temp">--</span><span class="weather-unit">°C</span>
+            </div>
+            <div id="weather-range" class="weather-range">今日 --° ~ --°</div>
+          </div>
+          <div class="weather-metrics">
+            <div class="metric-item">
+              <span class="metric-label">相對濕度</span>
+              <span id="weather-humidity" class="metric-value">--%</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">紫外線</span>
+              <span id="weather-uv" class="metric-value">--</span>
+            </div>
+            <div class="metric-item" id="weather-nearby-wrap">
+              <span class="metric-label" id="weather-nearby-label">京士柏</span>
+              <span id="weather-nearby-val" class="metric-value">--°C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Warnings Section -->
+        <div class="warnings-section">
+          <div class="section-mini-label">生效天氣警告</div>
+          <div id="warnings-container" class="warnings-list">
+            <span class="warning-none">載入警告資訊中...</span>
+          </div>
+        </div>
+
+        <!-- Forecast Summary -->
+        <div class="forecast-box">
+          <div id="weather-forecast" class="forecast-text">正在從香港天文台獲取最新天氣預報...</div>
+          <div id="weather-tomorrow" class="forecast-tomorrow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Bus Arrivals -->
+    <div class="col-right">
+      <div class="card bus-panel">
+        <div class="card-header bus-header">
+          <div class="card-title-group">
+            <span class="card-title">實時巴士班次</span>
+            <span class="card-subtitle">九巴・城巴</span>
+          </div>
+          <div class="bus-controls">
+            <span id="bus-status-dot" class="status-dot status-loading"></span>
+            <span id="bus-updated" class="meta-time">載入中...</span>
+            <button type="button" id="btn-refresh" class="refresh-btn">刷新</button>
+          </div>
+        </div>
+
+        <div id="bus-list" class="bus-list">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <div id="bus-notice" class="bus-notice" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
