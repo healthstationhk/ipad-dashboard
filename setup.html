@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPad (iOS 9.3.5) 一次性設定</title>
+  <style>
+    * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #EEF1F5;
+      color: #1A2230;
+      font-family: -apple-system, "PingFang HK", "PingFang TC", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #DDE3EC;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px 0; font-size: 24px; color: #0F172A; }
+    h2 { margin: 0 0 8px 0; font-size: 18px; color: #1E293B; }
+    p { margin: 0 0 12px 0; font-size: 15px; color: #475569; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background-color: #2563EB;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      margin-right: 10px;
+      margin-bottom: 8px;
+    }
+    .btn-green { background-color: #16A34A; }
+    .btn-gray { background-color: #475569; }
+    .note {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>舊 iPad (iOS 9.3.5) 一次性憑證設定</h1>
+      <p>由於 iOS 9.3.5（2016年）內置的根憑證較舊，需要一次性安裝以下兩個官方根憑證，iPad 才可以不經電腦直接安全連線到 GitHub Pages、香港天文台及九巴／城巴實時 API。</p>
+      <div class="note">安裝完畢後即永久有效，日後不需要再重複設定，亦不需要開電腦。</div>
+    </div>
+
+    <div class="card">
+      <h2>步驟 1：安裝 Let's Encrypt (ISRG Root X1)</h2>
+      <p>讓舊 iPad 信任免費靜態網站（如 GitHub Pages）。如果已能正常打開本頁面，代表此憑證已安裝。</p>
+      <a class="btn btn-gray" href="http://x1.i.lencr.org/">下載 ISRG Root X1 憑證</a>
+    </div>
+
+    <div class="card">
+      <h2>步驟 2：安裝香港郵政根憑證 (Hongkong Post Root CA 3)</h2>
+      <p>讓舊 iPad 信任九巴 (data.etabus.gov.hk)、城巴 (rt.data.gov.hk) 及香港天文台官方 API。點按後會自動跳去「設定」，按右上角「安裝」即可。</p>
+      <a class="btn" href="certs/hkpost_root_ca_3.cer">安裝 Hongkong Post Root CA 3</a>
+    </div>
+
+    <div class="card">
+      <h2>步驟 3：打開資訊站並加至主畫面</h2>
+      <p>兩個憑證都安裝完成後，按下面按鈕進入資訊站，再按 Safari 右上角「分享」按鈕 →「加入主畫面」，最後於「設定 → 一般 → 自動鎖定」選「永不」即可長開！</p>
+      <a class="btn btn-green" href="index.html">開啟紅磡家居資訊站 →</a>
+    </div>
+  </div>
+</body>
+</html>
