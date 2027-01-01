@@ -217,7 +217,7 @@
       var meta = HKO_ICONS.getWarningMeta(key, data[key]);
       html += '<div class="warning-pill ' + meta.severity + '">' +
         '<span class="warning-pill-icon">' + meta.svg + '</span>' +
-        '<span>' + escapeHtml(meta.label) + '</span>' +
+        '<span class="warning-pill-text">' + escapeHtml(meta.label) + '</span>' +
         '</div>';
     }
     container.innerHTML = html;
@@ -287,20 +287,22 @@
 
       html += '<div class="bus-route-card" id="' + escapeHtml(r.id) + '">' +
         '<div class="route-top">' +
-          '<div class="route-identity">' +
+          '<div class="route-badge-cell">' +
             '<div class="route-badge ' + badgeClass + '">' + escapeHtml(r.route) + '</div>' +
-            '<div class="route-info">' +
-              '<div class="route-dest"><span class="route-dest-prefix">往</span>' + escapeHtml(r.destination) + '</div>' +
-              '<div class="route-stop">' + escapeHtml(r.stopName) +
-                (r.stopCode ? '<span class="route-stop-code">' + escapeHtml(r.stopCode) + '</span>' : '') +
-              '</div>' +
+          '</div>' +
+          '<div class="route-info-cell">' +
+            '<div class="route-dest"><span class="route-dest-prefix">往</span>' + escapeHtml(r.destination) + '</div>' +
+            '<div class="route-stop">' + escapeHtml(r.stopName) +
+              (r.stopCode ? '<span class="route-stop-code">' + escapeHtml(r.stopCode) + '</span>' : '') +
             '</div>' +
           '</div>' +
-          '<span class="route-op-label">' + escapeHtml(r.operatorLabel) + '</span>' +
+          '<div class="route-op-cell">' +
+            '<span class="route-op-label">' + escapeHtml(r.operatorLabel) + '</span>' +
+          '</div>' +
         '</div>' +
-        '<div class="eta-row" id="' + escapeHtml(r.id) + '-etas">' +
+        '<div class="eta-row-wrap"><div class="eta-row" id="' + escapeHtml(r.id) + '-etas">' +
           '<div class="eta-empty">正在查詢實時班次...</div>' +
-        '</div>' +
+        '</div></div>' +
       '</div>';
     }
     container.innerHTML = html;
