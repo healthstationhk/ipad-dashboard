@@ -6,7 +6,7 @@ var HKO_ICONS = (function () {
   'use strict';
 
   function svgWrap(inner) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + inner + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' + inner + '</svg>';
   }
 
   // Weather condition icons mapped from HKO icon codes (50-93)
@@ -98,7 +98,7 @@ var HKO_ICONS = (function () {
 
   // Official HKO-style Warning Badges (SVG)
   function warningBadgeSvg(bg, fg, inner) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 36 36">' +
       '<rect x="1" y="1" width="34" height="34" rx="7" fill="' + bg + '"/>' +
       inner +
       '</svg>';
