@@ -8,17 +8,23 @@
   <meta name="apple-mobile-web-app-title" content="家居資訊站">
   <meta name="format-detection" content="telephone=no">
   <title>紅磡家居資訊站</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
+  <div id="js-error-banner" class="js-error-banner"></div>
+
   <div id="app" class="dashboard">
     <!-- Left Column: Clock + Weather -->
     <div class="col-left">
       <!-- Clock & Date Card -->
       <div class="card clock-card">
         <div class="clock-top-row">
-          <span id="greeting-text" class="greeting-badge">你好</span>
-          <span id="location-tag" class="location-tag">香港・紅磡</span>
+          <div class="clock-top-left">
+            <span id="greeting-text" class="greeting-badge">你好</span>
+          </div>
+          <div class="clock-top-right">
+            <span id="location-tag" class="location-tag">香港・紅磡</span>
+          </div>
         </div>
         <div class="clock-time-wrap">
           <span id="clock-hm" class="clock-hm">--:--</span><span id="clock-sec" class="clock-sec">:--</span>
@@ -33,7 +39,9 @@
             <span class="card-title">紅磡區天氣</span>
             <span id="weather-station" class="card-subtitle">香港天文台</span>
           </div>
-          <span id="weather-updated" class="meta-time">更新中...</span>
+          <div class="card-header-right">
+            <span id="weather-updated" class="meta-time">更新中...</span>
+          </div>
         </div>
 
         <div class="weather-hero">
@@ -84,7 +92,7 @@
             <span class="card-title">實時巴士班次</span>
             <span class="card-subtitle">九巴・城巴</span>
           </div>
-          <div class="bus-controls">
+          <div class="card-header-right">
             <span id="bus-status-dot" class="status-dot status-loading"></span>
             <span id="bus-updated" class="meta-time">載入中...</span>
             <button type="button" id="btn-refresh" class="refresh-btn">刷新</button>
@@ -100,8 +108,18 @@
     </div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="icons.js"></script>
-  <script src="app.js"></script>
+  <script>
+    window.onerror = function (msg, url, line) {
+      var box = document.getElementById('js-error-banner');
+      if (box) {
+        box.style.display = 'block';
+        box.innerHTML = '程式錯誤：' + msg + ' (Line ' + line + ')';
+      }
+      return false;
+    };
+  </script>
+  <script src="config.js?v=2"></script>
+  <script src="icons.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
